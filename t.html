@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamer Zone - Mi Espacio de Juego</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variables de Color (Tema Neón/Dark) */
+        :root {
+            --color-principal: #ff0055; /* Rosa/Rojo Neón */
+            --color-secundario: #212121; /* Gris Casi Negro */
+            --color-fondo: #0a0a0a; /* Fondo Ultra Oscuro */
+            --color-texto: #ffffff; 
+            --color-acento: #00ffff; /* Cian Neón */
+            --sombra-principal: 0 0 15px rgba(255, 0, 85, 0.7);
+            --sombra-acento: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        /* ------------------------------------- */
+        /* --- DECORACIÓN Y ANIMACIÓN BASE --- */
+        /* ------------------------------------- */
+
+        body {
+            font-family: 'Roboto Mono', monospace;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            
+            /* Decoración de fondo animada (efecto rejilla/scanline) */
+            background-image: radial-gradient(#222 1px, transparent 1px), radial-gradient(#222 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            animation: backgroundFlow 30s linear infinite;
+        }
+
+        @keyframes backgroundFlow {
+            from { background-position: 0 0, 20px 20px; }
+            to { background-position: 40px 40px, 60px 60px; }
+        }
+
+        /* Título Principal y Contenedor */
+        #main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ----------------------------------- */
+        /* --- 1. SECCIÓN DE INICIO (MENÚ) --- */
+        /* ----------------------------------- */
+        
+        #inicio {
+            padding: 80px 30px;
+            text-align: center;
+            background-color: var(--color-secundario);
+            border-radius: 15px;
+            border: 5px solid var(--color-principal);
+            box-shadow: var(--sombra-principal);
+            transition: all 0.5s ease-in-out;
+            animation: fadeIn 1s ease-out; /* Animación de carga inicial */
+        }
+
+        #inicio h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--color-acento);
+            font-size: 4em;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px var(--color-acento), 0 0 5px var(--color-texto);
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { opacity: 0.9; transform: scale(1); }
+            to { opacity: 1; transform: scale(1.01); text-shadow: 0 0 25px var(--color-acento), 0 0 7px var(--color-texto); }
+        }
+
+        /* Estilos de los Enlaces del Menú */
+        #inicio nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column; 
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        /* Animación de entrada escalonada para los botones del menú */
+        #inicio nav ul li {
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: menuLoad 0.5s forwards;
+        }
+
+        #inicio nav ul li:nth-child(1) { animation-delay: 0.2s; }
+        #inicio nav ul li:nth-child(2) { animation-delay: 0.3s; }
+        #inicio nav ul li:nth-child(3) { animation-delay: 0.4s; }
+        #inicio nav ul li:nth-child(4) { animation-delay: 0.5s; }
+
+        @keyframes menuLoad {
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        #inicio nav ul li a {
+            display: block;
+            background-color: var(--color-principal);
+            color: var(--color-fondo); /* Texto oscuro sobre el botón neón */
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.6em;
+            padding: 20px 40px;
+            border-radius: 10px;
+            border: 2px solid var(--color-principal);
+            box-shadow: 0 0 10px rgba(255, 0, 85, 0.5);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Curva de animación más dinámica */
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efecto de brillo (decoración) en hover */
+        #inicio nav ul li a::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.5s ease;
+            transform: skewX(-20deg);
+        }
+
+        #inicio nav ul li a:hover::after {
+            left: 100%;
+        }
+
+        #inicio nav ul li a:hover {
+            background-color: var(--color-secundario);
+            transform: scale(1.05);
+            border-color: var(--color-acento);
+            color: var(--color-acento);
+            box-shadow: 0 0 20px var(--color-acento), 0 0 5px var(--color-principal);
+        }
+
+        /* ------------------------------------ */
+        /* --- 2. SUBSECCIONES Y ANIMACIÓN --- */
+        /* ------------------------------------ */
+        
+        .section {
+            display: none; 
+            padding: 50px 30px;
+            margin-top: 40px;
+            background-color: var(--color-secundario);
+            border-radius: 15px;
+            border: 2px solid var(--color-acento);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+            /* Decoración de borde animada */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            border: 2px solid transparent;
+            background: linear-gradient(45deg, var(--color-acento), var(--color-principal));
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            padding: 2px;
+            opacity: 0.1; /* Borde interior animado, sutil */
+            animation: rotateBorder 15s linear infinite;
+        }
+
+        @keyframes rotateBorder {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Animación de entrada */
+        .section.active {
+            display: block;
+            animation: slideIn 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards; /* Animación más suave */
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .section h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--color-principal);
+            border-bottom: 3px solid var(--color-acento);
+            padding-bottom: 10px;
+            margin-top: 0;
+            text-shadow: 0 0 8px rgba(255, 0, 85, 0.8);
+            animation: titleFadeIn 1s ease-out;
+        }
+
+        @keyframes titleFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Símbolos de lista decorativos */
+        .section ul {
+            list-style-type: '⚡ ';
+            padding-left: 20px;
+            color: var(--color-acento);
+        }
+        
+        .section li {
+            color: var(--color-texto);
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+        
+        .section li strong {
+            color: var(--color-principal);
+        }
+
+        /* Botón Volver al Inicio (back-to-home) */
+        .back-to-home button {
+            color: var(--color-fondo);
+            font-weight: bold;
+            font-size: 1.2em;
+            padding: 12px 25px;
+            background-color: var(--color-acento);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .back-to-home button:hover {
+            background-color: #00bfff;
+            box-shadow: 0 0 20px var(--color-acento);
+            transform: scale(1.05) rotate(1deg); /* Añadimos pequeña rotación */
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+        }
+        footer p {
+            padding: 20px;
+            background-color: var(--color-secundario);
+            border-top: 3px solid var(--color-principal);
+            font-size: 0.9em;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-container">
+
+        <div id="inicio">
+            <h1>🎮 **Gamer Zone** 👾</h1>
+            <p>Selecciona tu destino para empezar la partida:</p>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showSection('videos')">▶️ Videos/Streaming</a></li>
+                    <li><a href="#" onclick="showSection('equipo')">⚙️ Mi Equipo (Setup)</a></li>
+                    <li><a href="#" onclick="showSection('top-juegos')">🏆 Top Juegos</a></li>
+                    <li><a href="#" onclick="showSection('contacto')">📧 Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div id="videos" class="section">
+            <h2>▶️ Videos/Streaming</h2>
+            <p>Aquí encontrarías una lista de mis últimos videos de YouTube o Twitch. El diseño está preparado para que puedas **incrustar tus videos** de manera sencilla.</p>
+            <blockquote style="border-left: 5px solid var(--color-acento); padding: 15px; background-color: #1a1a1a; border-radius: 5px; margin-top: 20px;">
+                <strong>Título del Stream:</strong> La Victoria Inesperada en el Último Minuto<br>
+                <strong>Juego:</strong> *[Nombre de tu juego principal]*<br>
+                <strong>Link Simulado:</strong> <a href="#" style="color: var(--color-principal); text-decoration: none;">Acceder a Twitch</a>
+            </blockquote>
+            
+            <div class="back-to-home">
+                <button onclick="showSection('inicio')">⬅️ Volver al Menú Principal</button>
+            </div>
+        </div>
+
+        <div id="equipo" class="section">
+            <h2>⚙️ Mi Equipo (Setup)</h2>
+            <p>¡Descubre el arsenal que uso para dominar el campo de batalla virtual!</p>
+            <ul>
+                <li><strong>CPU:</strong> Intel Core i7 13700K</li>
+                <li><strong>GPU:</strong> NVIDIA GeForce RTX 4080</li>
+                <li><strong>Monitor Principal:</strong> 27" 1440p @ 144Hz</li>
+            </ul>
+            
+            <div class="back-to-home">
+                <button onclick="showSection('inicio')">⬅️ Volver al Menú Principal</button>
+            </div>
+        </div>
+        
+        <div id="top-juegos" class="section">
+            <h2>🏆 Top Juegos</h2>
+            <p>Mis juegos esenciales en este momento. ¡Una lista en constante evolución!</p>
+            <ol style="list-style-type: decimal; padding-left: 40px; font-size: 1.1em;">
+                <li><strong style="color: var(--color-acento);">Cyberpunk 2077:</strong> Por su inmersión y diseño.</li>
+                <li><strong style="color: var(--color-acento);">Elden Ring:</strong> Por su desafío y mundo abierto.</li>
+                <li><strong style="color: var(--color-acento);">Valorant/CS2:</strong> Mi FPS competitivo favorito.</li>
+            </ol>
+
+            <div class="back-to-home">
+                <button onclick="showSection('inicio')">⬅️ Volver al Menú Principal</button>
+            </div>
+        </div>
+        
+        <div id="contacto" class="section">
+            <h2>📧 Contacto</h2>
+            <p>¿Quieres jugar juntos o tienes una propuesta de colaboración? ¡No dudes en contactarme!</p>
+            <ul>
+                <li><strong>Twitter/X:</strong> @TuGamerTag</li>
+                <li><strong>Discord:</strong> TuUsuario#1234</li>
+            </ul>
+
+            <div class="back-to-home">
+                <button onclick="showSection('inicio')">⬅️ Volver al Menú Principal</button>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Mi Zona Gamer. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Función para mostrar la sección solicitada y ocultar todas las demás
+        function showSection(sectionId) {
+            // 1. Oculta todas las secciones
+            const allSections = document.querySelectorAll('.section, #inicio');
+            allSections.forEach(section => {
+                section.style.display = 'none';
+                section.classList.remove('active'); 
+            });
+
+            // 2. Muestra la sección que el usuario ha seleccionado
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                // Agregar la clase 'active' activa la animación de entrada CSS
+                targetSection.classList.add('active'); 
+            }
+        }
+
+        // 3. Inicialización: solo muestra el menú principal al cargar
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('inicio'); 
+        });
+    </script>
+
+</body>
+</html>
+
+
